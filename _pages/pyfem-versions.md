@@ -7,7 +7,8 @@ description: All versions of PyFEM and their manuals.
 ---
 
 <!--
-  The list of versions comes from /PyFEM/versions.json, which the PyFEM
+  The list of versions (with the address of each PDF manual, a file of a
+  GitHub release of PyFEM) comes from /PyFEM/versions.json, which the PyFEM
   workflow publish-docs rewrites on every push to main and every release
   (tools/publish_docs.sh in the PyFEM repository). The manuals themselves are
   served from the gh-pages branch of PyFEM, under /PyFEM/latest/ and
@@ -59,6 +60,11 @@ John Wiley &amp; Sons, 2nd edition, 2012 &middot; ISBN 978-0-470-66644-9</p>
     return d.toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
   }
 
+  // " · PDF" when versions.json lists a PDF for this manual.
+  function pdfLink(v) {
+    return v.pdf ? ' &middot; <a href="' + esc(v.pdf) + '">PDF</a>' : "";
+  }
+
   function clone(ref) {
     return '<pre class="pv-clone"><code>git clone ' + (ref ? "-b " + esc(ref) + " " : "") +
            REPO + '.git</code></pre>';
@@ -72,8 +78,8 @@ John Wiley &amp; Sons, 2nd edition, 2012 &middot; ISBN 978-0-470-66644-9</p>
       html += '<p class="pv-muted">Commit <a href="' + REPO + "/commit/" + esc(l.commit) + '"><code>' +
               esc(l.commit) + "</code></a>" + (l.date ? ", " + esc(l.date) : "") + ".</p>";
     }
-    html += '<p class="pv-links"><a href="' + BASE + esc(l.path || "latest/") + '">Manual</a> &middot; ' +
-            '<a href="' + REPO + '/tree/main">Browse code</a></p>' + clone("") + "</div>";
+    html += '<p class="pv-links"><a href="' + BASE + esc(l.path || "latest/") + '">Manual</a>' + pdfLink(l) +
+            ' &middot; <a href="' + REPO + '/tree/main">Browse code</a></p>' + clone("") + "</div>";
     return html;
   }
 
@@ -85,8 +91,8 @@ John Wiley &amp; Sons, 2nd edition, 2012 &middot; ISBN 978-0-470-66644-9</p>
                : '<span class="pv-pill pv-pill-grey">previous release</span>') + "</div>" +
       "<p>Stable release" + (m ? " of " + esc(m) : "") +
       (r.date ? ' <span class="pv-muted">(published ' + esc(r.date) + ")</span>" : "") + ".</p>" +
-      '<p class="pv-links"><a href="' + BASE + esc(r.path || r.version + "/") + '">Manual</a> &middot; ' +
-      '<a href="' + REPO + "/releases/tag/" + esc(r.version) + '">Release notes</a> &middot; ' +
+      '<p class="pv-links"><a href="' + BASE + esc(r.path || r.version + "/") + '">Manual</a>' + pdfLink(r) +
+      ' &middot; <a href="' + REPO + "/releases/tag/" + esc(r.version) + '">Release notes</a> &middot; ' +
       '<a href="' + REPO + "/archive/refs/tags/" + esc(r.version) + '.zip">Download (zip)</a></p>' +
       clone(r.version) + "</div>";
   }
