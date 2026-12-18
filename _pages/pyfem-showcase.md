@@ -1,7 +1,7 @@
 ---
 layout: page
 title: ""
-permalink: /software/pyfem/
+permalink: /pyfem/
 nav: false          # if you want it in the menu, depends on your nav setup
 description: PyFEM, the open-source Python finite element code that accompanies the textbook Non-Linear Finite Element Analysis of Solids and Structures. Free for academic use.
 ---
