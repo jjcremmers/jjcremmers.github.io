@@ -343,7 +343,7 @@ pyfem examples/ch04/ShallowtrussRiks.pro</code></pre>
 
         <p class="fe-caption">
           All versions and manuals are listed at
-          <a href="/PyFEM/">jorisremmers.com/PyFEM</a>.
+          <a href="/pyfem/versions/">jorisremmers.com/pyfem/versions</a>.
         </p>
       </div>
     </div>
