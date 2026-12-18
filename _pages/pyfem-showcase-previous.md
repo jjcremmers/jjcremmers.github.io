@@ -2,7 +2,7 @@
 # Archived copy of the PyFEM showcase page (before the December 2026 rewrite).
 layout: page
 title: ""
-permalink: /software/pyfem/previous/
+permalink: /pyfem/previous/
 sitemap: false
 nav: false          # if you want it in the menu, depends on your nav setup
 ---

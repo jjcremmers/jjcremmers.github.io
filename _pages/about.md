@@ -32,7 +32,7 @@ modeling of [composite materials](themes/#composite-materials), simulation of
 [3D printing processes](themes/#additive-manufacturing), and
 [high-performance computing techniques](/themes/#high-performance-computing), including 
 reduced-order modeling. For this work, I rely on my own modular Finite Element
-codes [Dawn](/software/dawn) and [PyFEM](/software/pyfem).
+codes [Dawn](/software/dawn) and [PyFEM](/pyfem/).
 
 Alongside my research, I teach a variety of courses in [composite design](courses/4mm00/), 
 and [computational methods](courses/4em30). 
@@ -92,7 +92,7 @@ The two large software packages maintain are Dawn and PyFEM.
     </a>
 
     <!-- Tile 2 -->
-    <a class="software-card gradient-card" href="/software/pyfem/">
+    <a class="software-card gradient-card" href="/pyfem/">
       <div class="software-card-bg"
            style="background-image:url('/assets/img/pyfem/pyfem_background.png');"></div>
       <div class="gradient-overlay"></div>

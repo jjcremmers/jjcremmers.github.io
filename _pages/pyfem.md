@@ -1,8 +1,10 @@
 ---
 layout: page
 title: PyFEM
-permalink: /pyfem/
-redirect: /software/pyfem/
+permalink: /software/pyfem/
+redirect: /pyfem/
+nav: false
+sitemap: false
 ---
 
-This page has moved to [PyFEM]({{ '/software/pyfem/' | relative_url }}).
+This page has moved to [PyFEM]({{ '/pyfem/' | relative_url }}).

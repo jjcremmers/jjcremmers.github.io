@@ -9,7 +9,7 @@ children:
     permalink: /software/dawn/
   - title: divider
   - title: PyFEM
-    permalink: /software/pyfem/ 
+    permalink: /pyfem/
   - title: divider
   - title: Github repositories
     permalink: /repositories/     

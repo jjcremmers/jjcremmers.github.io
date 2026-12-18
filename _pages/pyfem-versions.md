@@ -37,7 +37,7 @@ John Wiley &amp; Sons, 2nd edition, 2012 &middot; ISBN 978-0-470-66644-9</p>
 <p class="pv-muted">The book gives the theory; PyFEM implements its methods and examples.</p>
 </div>
 </div>
-<p class="pv-muted pv-foot">More about PyFEM on the <a href="/software/pyfem/">PyFEM page</a>.<span id="pv-updated"></span></p>
+<p class="pv-muted pv-foot">More about PyFEM on the <a href="/pyfem/">PyFEM page</a>.<span id="pv-updated"></span></p>
 </div>
 
 <script>
