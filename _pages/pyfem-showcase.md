@@ -3,6 +3,7 @@ layout: page
 title: ""
 permalink: /software/pyfem/
 nav: false          # if you want it in the menu, depends on your nav setup
+description: PyFEM, the open-source Python finite element code that accompanies the textbook Non-Linear Finite Element Analysis of Solids and Structures. Free for academic use.
 ---
 
 <div class="fe-showcase">
@@ -16,194 +17,354 @@ nav: false          # if you want it in the menu, depends on your nav setup
     <div class="fe-hero-overlay"></div>
 
     <div class="fe-hero-content container">
-      <p class="fe-eyebrow">Finite Element Computing</p>
-      <h1 style="font-weight: 700;">PyFEM</h1>
+      <img class="fe-hero-logo" src="/assets/img/pyfem/pyfem_logo.png" alt="PyFEM">
+      <p class="fe-eyebrow">Open-source finite element code in Python</p>
+      <h1 style="font-weight: 700;">Non-linear finite elements, written to be read.</h1>
       <p class="fe-hero-text">
-        A modular and transparent finite element framework designed for education, 
-        research, and rapid model development. PyFEM’s clean, readable Python codebase 
-        makes it easy to understand the underlying mechanics, experiment with your own 
-        formulations, and build new models from scratch — ideal for both classroom use 
-        and advanced prototyping.
-        <br>
-        Despite its simplicity, PyFEM is a fully capable simulation environment: it 
-        includes a suite of linear and nonlinear solvers, a broad collection of finite 
-        element formulations (1D–3D, small and large deformation), extensible material 
-        models, and flexible I/O utilities with VTK and HDF5 output.
-        <br>
-        Whether you use it to teach the fundamentals, validate new ideas, or explore 
-        novel discretization strategies, PyFEM provides a powerful, lightweight, and 
-        highly accessible platform for finite element simulation in Python.
+        PyFEM is the finite element code that accompanies the textbook
+        <em>Non-Linear Finite Element Analysis of Solids and Structures</em> (Wiley).
+        The algorithms of the book are implemented in clear, compact Python, so students
+        can follow the theory line by line, from the patch test to arc-length control,
+        damage and delamination.
       </p>
+      <p class="fe-hero-text">
+        The same code is a full analysis environment for research and prototyping,
+        with 25 element formulations, 25 material models and 12 solvers. PyFEM is free for
+        academic use.
+      </p>
+      <div class="fe-hero-actions">
+        <a href="/PyFEM/latest/" class="btn fe-btn-primary">📖 Read the manual</a>
+        <a href="https://github.com/jjcremmers/PyFEM" class="btn fe-btn-ghost">💻 Source on GitHub</a>
+      </div>
       <div class="fe-hero-badges">
-        <span>⚙️ All the FE essentials</span>
-        <span>🎓 Ideal for classrooms</span>
-        <span>📦 Modular components</span>
+        <span>🎓 Built for teaching</span>
+        <span>📘 Companion to the textbook</span>
+        <span>🆓 Free for academic use</span>
+        <span>🐍 Python 3.9 – 3.14</span>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 1: CORE SOLVER --------------------------------------------- -->
+  <!-- SECTION 1: ESSENTIALS ---------------------------------------------- -->
   <section class="fe-scroll-section">
     <div class="fe-scroll-inner container">
       <div class="fe-scroll-sticky">
         <p class="fe-eyebrow">All the essentials</p>
         <h2>Solvers, elements <br>and material models</h2>
         <p class="fe-scroll-text">
-          PyFEM provides everything you need for linear and nonlinear finite element analysis. 
-          From small-strain to large-strain kinematics, from beam and shell formulations to 
-          advanced elasto-plastic and fracture models — it’s all built in. Multiphysics 
-          simulations are supported as well.
+          PyFEM covers linear and non-linear finite element analysis, from small strains to
+          finite deformations, in 1D, 2D, axisymmetric and 3D settings. Each element, material
+          and solver is a short Python class that implements one textbook formulation.
         </p>
-          Unlike commercial black-box codes, Dawn is fully transparent: all source code is 
-          accessible, readable, and modifiable. You get high-performance capability with 
-          complete control over what happens under the hood.
-        </p>
+        <ul class="fe-keypoints">
+          <li><a href="/PyFEM/latest/elements/overview.html"><strong>Elements</strong></a>:
+              small- and finite-strain continua, trusses, springs, Kirchhoff and Timoshenko beams,
+              plates, Reissner–Mindlin and solid-like shells, interface, thermal and phase-field elements.</li>
+          <li><a href="/PyFEM/latest/materials/overview.html"><strong>Materials</strong></a>:
+              elasticity, isotropic and kinematic hardening plasticity, continuum damage, cohesive zone
+              laws, visco-elasticity, visco-plasticity, crystal plasticity and composite failure criteria.</li>
+          <li><a href="/PyFEM/latest/modules.html"><strong>Solvers</strong></a>:
+              linear, Newton–Raphson, Riks arc-length, dissipated-energy control, explicit dynamics,
+              modal and buckling eigenvalue analysis, staggered and reduced-order solvers.</li>
+          <li><a href="/PyFEM/latest/modules.html"><strong>Input and output</strong></a>:
+              readable input files, Gmsh meshes, VTK output for ParaView, HDF5, load–displacement graphs and restart files.</li>
+        </ul>
       </div>
       <div class="fe-scroll-image-card">
-        <div class="fe-tag">Live view · Residual norm</div>
-        <img src="/assets/img/dawn/solver-dashboard.png"
-             alt="Dawn solver residuals and convergence dashboard">
+        <div class="fe-tag">Example · Fibre–epoxy micro-structure</div>
+        <img src="/assets/img/pyfem/pyfem_composite.jpg"
+             alt="Von Mises stress field in a two-fibre composite cell computed with PyFEM">
         <p class="fe-caption">
-          Track convergence in real time: residuals, step sizes, and solver statistics.
+          A two-fibre composite cell meshed with Gmsh: von Mises stress on the deformed mesh,
+          taken from PyFEM's VTK output
+          (<a href="https://github.com/jjcremmers/PyFEM/tree/main/examples/gmsh">examples/gmsh</a>).
         </p>
       </div>
     </div>
   </section>
-  
-  <!-- SECTION 2:  ------------------------------------ -->
+
+  <!-- SECTION 2: EDUCATION ----------------------------------------------- -->
   <section class="fe-scroll-section fe-alt">
     <div class="fe-scroll-inner container">
       <div class="fe-scroll-sticky">
-        <p class="fe-eyebrow">Learn by Doing</p>
-        <h2>Learn & Prototype Finite Elements — Fast</h2>
+        <p class="fe-eyebrow">Learn by doing</p>
+        <h2>Made for the classroom</h2>
         <p class="fe-scroll-text">
-          PyFEM is a clean, readable Python finite element code built for learning and rapid prototyping. Its transparent structure makes nonlinear solid mechanics tangible, ideal for students, educators, and researchers who want to understand how finite elements work—not just run black-box simulations.
+          PyFEM was written to teach the finite element method. The code favours readability over
+          speed: the global solution loop, the element stiffness matrix and the stress update of a
+          material model each fit on a single screen. Students can read how a method works and then
+          run it.
         </p>
-        </p>
+        <ul class="fe-keypoints">
+          <li><strong>Readable input files.</strong> An analysis is a short text file that names the
+              elements, materials and solver. To compare methods, students change one line.</li>
+          <li><strong>Examples by chapter.</strong> Every example is stored under the chapter of the
+              book that explains it, so exercises can follow the lectures.</li>
+          <li><strong>Python all the way down.</strong> No compiled kernels or hidden routines. You can
+              add a print statement or a breakpoint anywhere and inspect every vector and matrix.</li>
+          <li><strong>Proven in teaching.</strong> PyFEM is used in courses at Eindhoven University of
+              Technology, for example <a href="/courses/4mm00">Composite and Light Weight Materials</a>.</li>
+        </ul>
       </div>
 
       <div class="fe-scroll-image-card">
-        <div class="fe-tag">Pipeline · End-to-end</div>
-        <img src="/assets/img/dawn/workflow-pipeline.png"
-             alt="End-to-end workflow of Dawn finite element simulations">
+        <div class="fe-tag">From input file to result</div>
+        <img src="/assets/img/pyfem/pyfem_classroom.png"
+             alt="PyFEM input file for the shallow truss example and the resulting snap-through load-displacement curve">
         <p class="fe-caption">
-          A reproducible pipeline: geometry → mesh → solve → analyze → publish.
+          The shallow truss from the book: about fifteen lines of input give the complete
+          snap-through path, traced with Riks' arc-length method.
         </p>
       </div>
     </div>
-  </section>  
+  </section>
 
-    <!-- SECTION 3:  ------------------------------------ -->
-  <section class="fe-scroll-section fe-alt">
-    <div class="fe-scroll-inner container">
-      <div class="fe-scroll-sticky">
-        <p class="fe-eyebrow">Serious Mechanics</p>
-        <h2>Powerful Nonlinear Analysis in Pure Python</h2>
-        <p class="fe-scroll-text">
-          From large deformations and plasticity to fracture and contact, PyFEM delivers serious nonlinear mechanics in pure Python. Featuring Newton–Raphson solvers, arc-length methods, cohesive zone models, and dynamics, it connects textbook formulations directly to computational experiments.
-        </p>
-        </p>
-      </div>
-
-      <div class="fe-scroll-image-card">
-        <div class="fe-tag">Pipeline · End-to-end</div>
-        <img src="/assets/img/dawn/workflow-pipeline.png"
-             alt="End-to-end workflow of Dawn finite element simulations">
-        <p class="fe-caption">
-          A reproducible pipeline: geometry → mesh → solve → analyze → publish.
-        </p>
-      </div>
-    </div>
-  </section>  
-
-    <!-- SECTION 4:  ------------------------------------ -->
-  <section class="fe-scroll-section fe-alt">
-    <div class="fe-scroll-inner container">
-      <div class="fe-scroll-sticky">
-        <p class="fe-eyebrow">Built to Extend</p>
-        <h2>Research-Ready and Modular by Design</h2>
-        <p class="fe-scroll-text">
-          PyFEM is designed to be extended. New elements, materials, solvers, or I/O modules can be added through its modular Python API. With HDF5 and VTK output, ParaView visualization, and RVE-based multiscale modeling, it fits naturally into modern research workflows.
-        </p>
-        </p>
-      </div>
-
-      <div class="fe-scroll-image-card">
-        <div class="fe-tag">Pipeline · End-to-end</div>
-        <img src="/assets/img/dawn/workflow-pipeline.png"
-             alt="End-to-end workflow of Dawn finite element simulations">
-        <p class="fe-caption">
-          A reproducible pipeline: geometry → mesh → solve → analyze → publish.
-        </p>
-      </div>
-    </div>
-  </section>  
-
-   <!-- SECTION 2: MULTI-PHYSICS ------------------------------------------- -->
+  <!-- SECTION 3: THE BOOK ------------------------------------------------- -->
   <section class="fe-scroll-section">
     <div class="fe-scroll-inner container">
       <div class="fe-scroll-sticky">
-        <p class="fe-eyebrow">Artificial Intelligence</p>
-        <h2>Optimised for AI simulation</h2>
+        <p class="fe-eyebrow">Theory meets code</p>
+        <h2>From textbook <br>to executable models</h2>
         <p class="fe-scroll-text">
-          PyFEM is engineered for seamless integration with
-          the latest AI and machine learning tools, empowering you to automate, accelerate, and 
-          enhance your workflows. Effortlessly connect your simulations to Python-based AI frameworks, 
-          leverage real-time data exchange, and unlock new possibilities in predictive modeling, optimization, 
-          and intelligent design. With PyFEM’s flexible API, you’re not just running simulations—you’re 
-          building smart, adaptive solutions that keep you ahead of the curve.
+          PyFEM is the companion code of
+          <a href="https://www.wiley.com/en-us/Nonlinear+Finite+Element+Analysis+of+Solids+and+Structures%2C+2nd+Edition-p-9780470666449"><em>Non-Linear Finite Element Analysis of Solids and Structures</em></a>
+          by René de Borst, Mike Crisfield, Joris Remmers and Clemens Verhoosel
+          (John Wiley &amp; Sons, 2nd edition, 2012). The book gives the theory and PyFEM
+          implements it, using the same notation and algorithms.
+        </p>
+        <ul class="fe-keypoints">
+          <li><a href="https://github.com/jjcremmers/PyFEM/tree/main/examples/ch02">Chapter 2</a>: patch tests and the basic finite element loop</li>
+          <li><a href="https://github.com/jjcremmers/PyFEM/tree/main/examples/ch03">Chapter 3</a>: geometric non-linearity and Newton–Raphson iterations</li>
+          <li><a href="https://github.com/jjcremmers/PyFEM/tree/main/examples/ch04">Chapter 4</a>: arc-length control through limit points</li>
+          <li><a href="https://github.com/jjcremmers/PyFEM/tree/main/examples/ch05">Chapter 5</a>: stress waves with explicit time integration</li>
+          <li><a href="https://github.com/jjcremmers/PyFEM/tree/main/examples/ch06">Chapter 6</a>: continuum damage and strain softening</li>
+          <li><a href="https://github.com/jjcremmers/PyFEM/tree/main/examples/ch09">Chapter 9</a>: Kirchhoff and Timoshenko beams and frames</li>
+          <li><a href="https://github.com/jjcremmers/PyFEM/tree/main/examples/ch13">Chapter 13</a>: interface elements and delamination</li>
+        </ul>
+        <p class="fe-scroll-text fe-note">
+          Lecturers who adopt the book get a working code to go with it, free of charge.
         </p>
       </div>
 
       <div class="fe-scroll-image-card">
-        <div class="fe-tag">Example · Thermo-mechanical print</div>
-        <img src="/assets/img/dawn/multiphysics-print.png"
-             alt="Multi-physics finite element simulation of a printing process">
+        <div class="fe-tag">The textbook · Wiley, 2nd edition</div>
+        <a href="https://www.wiley.com/en-us/Nonlinear+Finite+Element+Analysis+of+Solids+and+Structures%2C+2nd+Edition-p-9780470666449">
+          <img src="/assets/img/publication_preview/deborstbook_edge.png"
+               alt="Cover of Non-Linear Finite Element Analysis of Solids and Structures">
+        </a>
         <p class="fe-caption">
-          Temperature, distortion, and stress all solved in a unified framework.
+          R. de Borst, M.A. Crisfield, J.J.C. Remmers and C.V. Verhoosel,
+          <em>Non-Linear Finite Element Analysis of Solids and Structures</em>,
+          John Wiley &amp; Sons, 2012. ISBN 978-0-470-66644-9.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 5:  ------------------------------------ -->
-
+  <!-- SECTION 4: NON-LINEAR MECHANICS ------------------------------------- -->
   <section class="fe-scroll-section fe-alt">
     <div class="fe-scroll-inner container">
       <div class="fe-scroll-sticky">
-        <p class="fe-eyebrow">Theory Meets Code</p>
-        <h2>From Classic Textbook to Executable Models</h2>
+        <p class="fe-eyebrow">Serious mechanics</p>
+        <h2>Robust non-linear analysis in pure Python</h2>
         <p class="fe-scroll-text">
-          PyFEM accompanies the textbook Non-Linear Finite Element Analysis of Solids and Structures. Chapter-based examples translate theory into running simulations, allowing students and researchers to explore finite-element concepts by directly modifying and executing real code.
+          Large deformations, plasticity, damage, fracture and contact are all included. The
+          path-following solvers trace snap-through, snap-back and softening behaviour, which
+          load-controlled analyses cannot follow, so students see the instabilities that the
+          theory predicts.
         </p>
-        </p>
+        <ul class="fe-keypoints">
+          <li><a href="/PyFEM/latest/solvers/RiksSolver.html">Riks arc-length</a> and
+              <a href="/PyFEM/latest/solvers/DissipatedEnergySolver.html">dissipated-energy</a> path following</li>
+          <li><a href="/PyFEM/latest/elements/interface.html">Interface elements</a> with cohesive zone
+              laws (power law, Xu–Needleman, Thouless) for delamination and debonding</li>
+          <li>Explicit dynamics, modal analysis and linear buckling</li>
+          <li>Contact, phase-field fracture and thermo-mechanical coupling</li>
+        </ul>
       </div>
 
       <div class="fe-scroll-image-card">
-        <div class="fe-tag">Pipeline · End-to-end</div>
-        <img src="/assets/img/publication_preview/deborstbook_edge.png"
-             alt="Non-Linear Finite Element Analysis of Solids and Structures">
+        <div class="fe-tag">Example · Peel test, section 13.2</div>
+        <img src="/assets/img/pyfem/pyfem_nonlinear.png"
+             alt="Delamination of a peel specimen modelled with interface elements in PyFEM, with the load-displacement path">
         <p class="fe-caption">
-          Non-Linear Finite Element Analysis of Solids and Structures
+          The peel specimen delaminates as interface elements soften. Dissipated-energy control
+          traces the entire softening branch, and the deformed meshes correspond to the three
+          coloured points on the load path.
         </p>
       </div>
     </div>
-  </section>  
-  
- 
+  </section>
+
+  <!-- SECTION 5: EXTENSIBILITY -------------------------------------------- -->
+  <section class="fe-scroll-section">
+    <div class="fe-scroll-inner container">
+      <div class="fe-scroll-sticky">
+        <p class="fe-eyebrow">Built to extend</p>
+        <h2>Research-ready and modular by design</h2>
+        <p class="fe-scroll-text">
+          A small core handles degrees of freedom, assembly and constraints. Everything else is a
+          plug-in module that the input file selects by name. To add a new element, material,
+          solver or output writer, you write one class. The rest of the code stays unchanged, which
+          makes PyFEM well suited to MSc and PhD projects.
+        </p>
+        <ul class="fe-keypoints">
+          <li><a href="/PyFEM/latest/develop/overview.html">Developer guide</a> with step-by-step
+              instructions for <a href="/PyFEM/latest/develop/elements_dev.html">elements</a> and
+              <a href="/PyFEM/latest/develop/materials_dev.html">materials</a></li>
+          <li><a href="/PyFEM/latest/models/rve.html">RVE models</a> with periodic boundary conditions
+              for multiscale studies</li>
+          <li><a href="/PyFEM/latest/tutorials/gmsh_input_tutorial.html">Gmsh</a> meshes as input,
+              with VTK and HDF5 output for ParaView and Python post-processing</li>
+          <li>Automated test suite and a documented release for every version</li>
+        </ul>
+      </div>
+
+      <div class="fe-scroll-image-card">
+        <div class="fe-tag">Architecture · Core and plug-ins</div>
+        <img src="/assets/img/pyfem/pyfem_architecture.png"
+             alt="PyFEM architecture: a small core with plug-in element, material, solver, I/O and model modules">
+        <p class="fe-caption">
+          The core and its plug-in modules. Each coloured block is a folder of independent Python
+          classes that you can read, copy and change.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: DATA-DRIVEN / AI ----------------------------------------- -->
+  <section class="fe-scroll-section fe-alt">
+    <div class="fe-scroll-inner container">
+      <div class="fe-scroll-sticky">
+        <p class="fe-eyebrow">Data-driven mechanics</p>
+        <h2>Ready for reduced-order models and AI</h2>
+        <p class="fe-scroll-text">
+          Because PyFEM is plain Python, it works directly with NumPy, SciPy and machine-learning
+          frameworks. Simulations can be scripted, run step by step from Python, and set up for
+          parameter studies from the command line. This makes PyFEM a convenient generator of
+          training data for surrogate models.
+        </p>
+        <ul class="fe-keypoints">
+          <li><a href="/PyFEM/latest/introduction/api.html">Python API</a> to run, pause and inspect
+              an analysis step by step</li>
+          <li>Command-line parameter overrides (<code>pyfem model.pro -p E=210000</code>) for
+              parameter sweeps</li>
+          <li><a href="/PyFEM/latest/io/ROMSnapshotWriter.html">Snapshot collection</a>, POD basis
+              construction and a <a href="/PyFEM/latest/solvers/ReducedOrderSolver.html">reduced-order solver</a></li>
+          <li>HDF5 output that can be loaded directly into data pipelines</li>
+        </ul>
+      </div>
+
+      <div class="fe-scroll-image-card">
+        <div class="fe-tag">Example · Projection-based reduced-order model</div>
+        <img src="/assets/img/pyfem/pyfem_rom.png"
+             alt="POD singular values and comparison of a reduced-order and full-order clamped beam solution in PyFEM">
+        <p class="fe-caption">
+          Snapshots from three training runs give a POD basis. With three modes, the reduced
+          model reproduces the full 366-dof solution of a clamped beam to a relative error of
+          3&nbsp;×&nbsp;10<sup>−5</sup>
+          (<a href="https://github.com/jjcremmers/PyFEM/tree/main/examples/rom">examples/rom</a>).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: VERSIONS, DOCUMENTATION & LICENCE ------------------------ -->
+  <section class="fe-scroll-section" id="versions">
+    <div class="fe-scroll-inner container">
+      <div class="fe-scroll-sticky">
+        <p class="fe-eyebrow">Free for academic use</p>
+        <h2>Get PyFEM, <br>read the manual</h2>
+        <p class="fe-scroll-text">
+          PyFEM is open source and free of charge for teaching and academic research. It is
+          released under the
+          <a href="https://github.com/jjcremmers/PyFEM/blob/main/LICENSE">MIT licence</a>. Install it
+          with <code>pip</code> in a few minutes on Windows, macOS, Linux or WSL.
+        </p>
+        <div class="fe-install">
+<pre><code>git clone https://github.com/jjcremmers/PyFEM.git
+cd PyFEM
+python -m pip install .
+pyfem examples/ch04/ShallowtrussRiks.pro</code></pre>
+        </div>
+        <p class="fe-scroll-text">
+          Every release has its own manual that matches the code of that version. Start with the
+          <a href="/PyFEM/latest/installation/installation.html">installation guide</a> and the
+          <a href="/PyFEM/latest/introduction/quickstart.html">quickstart</a>, then work through the
+          <a href="/PyFEM/latest/tutorials/overview.html">tutorials</a>.
+        </p>
+        <p class="fe-scroll-text fe-note">
+          <strong>Using PyFEM in your work?</strong> Please cite the textbook and the software
+          (<a href="https://github.com/jjcremmers/PyFEM/blob/main/CITATION.cff">CITATION.cff</a>):
+          J.J.C. Remmers, <em>PyFEM: A Python Finite Element Code</em>, version 2026.12,
+          github.com/jjcremmers/PyFEM.
+        </p>
+      </div>
+
+      <div class="fe-scroll-image-card fe-versions">
+        <div class="fe-tag">Versions &amp; documentation</div>
+
+        <div class="fe-version fe-version-latest">
+          <div class="fe-version-head">
+            <h3>Latest</h3>
+            <span class="fe-pill fe-pill-blue">main branch</span>
+          </div>
+          <p>The newest code. The manual is rebuilt on every change.</p>
+          <p class="fe-version-links">
+            <a href="/PyFEM/latest/">Manual</a> ·
+            <a href="https://github.com/jjcremmers/PyFEM/tree/main">Browse code</a>
+          </p>
+        </div>
+
+        <div class="fe-version">
+          <div class="fe-version-head">
+            <h3>2026.12</h3>
+            <span class="fe-pill fe-pill-green">current release</span>
+          </div>
+          <p>Stable release of December 2026 (Python 3.9 – 3.14).</p>
+          <p class="fe-version-links">
+            <a href="/PyFEM/2026.12/">Manual</a> ·
+            <a href="https://github.com/jjcremmers/PyFEM/releases/tag/2026.12">Release notes</a> ·
+            <a href="https://github.com/jjcremmers/PyFEM/archive/refs/tags/2026.12.zip">Download (zip)</a>
+          </p>
+        </div>
+
+        <div class="fe-version">
+          <div class="fe-version-head">
+            <h3>1.0</h3>
+            <span class="fe-pill fe-pill-yellow">book edition, 2012</span>
+          </div>
+          <p>The original version, as published with the book, kept unchanged for reference.</p>
+          <p class="fe-version-links">
+            <a href="https://github.com/jjcremmers/PyFEM/tree/main/v1">Code &amp; PDF manual</a> ·
+            <a href="https://www.wiley.com/legacy/wileychi/deborst/material.html">Wiley companion site</a>
+          </p>
+        </div>
+
+        <p class="fe-caption">
+          All versions and manuals are listed at
+          <a href="/PyFEM/">jorisremmers.com/PyFEM</a>.
+        </p>
+      </div>
+    </div>
+  </section>
 
   <!-- CTA STRIP ----------------------------------------------------------- -->
   <section class="fe-cta-strip">
     <div class="container">
-      <h2>Ready to see PyFEM in action?</h2>
+      <img class="fe-cta-logo" src="/assets/img/pyfem/pyfem_logo.png" alt="PyFEM">
+      <h2>Teach, learn and explore non-linear finite elements</h2>
       <p>
-        Clone the git repository and explore example cases, documentation, and benchmarks. 
-        Learn more about projects and courses.
+        Clone the repository, run the examples from the book, and adapt the code to your own
+        course or research project. Questions, bug reports and contributions are welcome.
       </p>
       <div class="fe-cta-buttons">
-        <a href="https://github.com/jjcremmers/pyfem" class="btn fe-cta-btn-secondary">💻 View on GitHub</a>
+        <a href="/PyFEM/latest/" class="btn fe-cta-btn-secondary">📖 Documentation</a>
+        <a href="https://github.com/jjcremmers/PyFEM" class="btn fe-cta-btn-secondary">💻 View on GitHub</a>
+        <a href="https://www.wiley.com/en-us/Nonlinear+Finite+Element+Analysis+of+Solids+and+Structures%2C+2nd+Edition-p-9780470666449" class="btn fe-cta-btn-secondary">📘 The textbook</a>
         <a href="/courses/4mm00" class="btn fe-cta-btn-secondary">🎓 Example course</a>
-        <a href="mailto:j.j.c.remmers@tue.nl?subject=Information%20on%20PyFEM" class="btn fe-cta-btn-secondary">✉️ Get in touch</a>        
+        <a href="https://github.com/jjcremmers/PyFEM/discussions" class="btn fe-cta-btn-secondary">💬 Discussions</a>
+        <a href="mailto:j.j.c.remmers@tue.nl?subject=Information%20on%20PyFEM" class="btn fe-cta-btn-secondary">✉️ Get in touch</a>
       </div>
     </div>
   </section>
@@ -217,6 +378,10 @@ nav: false          # if you want it in the menu, depends on your nav setup
   font-size: 1rem;
   --showcase-offwhite: #f3f0e9;
   --showcase-navy: #071b2b;
+  --pyfem-blue: #0a86f0;
+  --pyfem-cyan: #00a3d9;
+  --pyfem-green: #3daa35;
+  --pyfem-yellow: #ffc81e;
   color: var(--global-text-color, #111);
 }
 
@@ -235,22 +400,29 @@ nav: false          # if you want it in the menu, depends on your nav setup
 .fe-hero-media {
   position: absolute;
   inset: 0;
-  background-size: cover;        /* keep */
+  background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  transform: none;               /* was: scale(1.05) */
-  filter: none;                  /* was: brightness(0.5) */
+  transform: none;
+  filter: none;
 }
 
 .fe-hero-overlay {
-  display: none;                 /* disable blended gradients completely */
+  display: none;
 }
 
 .fe-hero-content {
   position: relative;
   z-index: 1;
-  max-width: 720px;
+  max-width: 760px;
   padding: 5rem 1.5rem;
+}
+
+.fe-hero-logo {
+  width: min(260px, 60vw);
+  height: auto;
+  display: block;
+  margin-bottom: 1.6rem;
 }
 
 .fe-eyebrow {
@@ -262,31 +434,62 @@ nav: false          # if you want it in the menu, depends on your nav setup
 }
 
 .fe-hero h1 {
-  font-size: clamp(2.8rem, 5vw, 3.8rem);
-  line-height: 1.05;
+  font-size: clamp(2.3rem, 4.4vw, 3.4rem);
+  line-height: 1.08;
   margin-bottom: 1.5rem;
+  max-width: 34rem;
 }
 
 .fe-hero-text {
-  font-size: 1rem;
-  max-width: 30rem;
+  font-size: 1.02rem;
+  max-width: 34rem;
   opacity: 0.9;
+}
+
+.fe-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+}
+
+.fe-hero-actions .btn {
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  font-weight: 600;
+  text-transform: none;
+  box-shadow: none;
+}
+
+.fe-showcase .fe-hero .fe-btn-primary {
+  background: var(--pyfem-blue);
+  border: 1px solid var(--pyfem-blue);
+  color: #ffffff !important;
+}
+
+.fe-showcase .fe-hero .fe-btn-primary:hover {
+  background: #0670cc;
+}
+
+.fe-btn-ghost {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(7, 27, 43, 0.35);
 }
 
 .fe-hero-badges {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 2rem;
+  margin-top: 1.6rem;
 }
 
 .fe-hero-badges span {
   border-radius: 999px;
   padding: 0.4rem 0.9rem;
   font-size: 0.85rem;
-  background: rgba(250, 250, 252, 0.12);
+  background: rgba(250, 250, 252, 0.55);
   backdrop-filter: blur(18px);
-  border: 1px solid rgba(250, 250, 252, 0.22);
+  border: 1px solid rgba(7, 27, 43, 0.15);
 }
 
 /* ---------------- SCROLL SECTIONS ---------------- */
@@ -307,7 +510,7 @@ nav: false          # if you want it in the menu, depends on your nav setup
 
 .fe-scroll-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.25fr);
   gap: 3rem;
 }
 
@@ -325,20 +528,27 @@ nav: false          # if you want it in the menu, depends on your nav setup
 
 .fe-scroll-text {
   font-size: 1rem;
-  max-width: 32rem;
+  max-width: 34rem;
+}
+
+.fe-note {
+  border-left: 3px solid var(--pyfem-green);
+  padding-left: 0.9rem;
+  font-size: 0.95rem;
 }
 
 .fe-keypoints {
   list-style: none;
   padding: 0;
   margin-top: 1.5rem;
+  max-width: 34rem;
 }
 
 .fe-keypoints li {
   position: relative;
   padding-left: 1.4rem;
   margin-bottom: 0.6rem;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
 }
 
 .fe-keypoints li::before {
@@ -347,7 +557,52 @@ nav: false          # if you want it in the menu, depends on your nav setup
   left: 0;
   top: 0.1rem;
   font-size: 0.6rem;
-  opacity: 0.6;
+  color: var(--pyfem-blue);
+}
+
+.fe-keypoints li:nth-child(4n+2)::before { color: var(--pyfem-green); }
+.fe-keypoints li:nth-child(4n+3)::before { color: var(--pyfem-yellow); }
+.fe-keypoints li:nth-child(4n+4)::before { color: var(--pyfem-cyan); }
+
+.fe-showcase a {
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  border-bottom-color: rgba(10, 134, 240, 0.35);
+}
+
+.fe-showcase a.btn,
+.fe-showcase .fe-scroll-image-card > a {
+  border-bottom: none;
+}
+
+.fe-showcase code {
+  font-size: 0.86em;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: rgba(7, 27, 43, 0.08);
+  color: inherit;
+}
+
+.fe-alt code {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.fe-install pre {
+  max-width: 34rem;
+  margin: 1.2rem 0 1.4rem;
+  padding: 1rem 1.2rem;
+  border-radius: 0.9rem;
+  background: var(--showcase-navy);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  overflow-x: auto;
+}
+
+.fe-install pre code {
+  background: none;
+  padding: 0;
+  color: #e6edf3 !important;
+  font-size: 0.86rem;
+  line-height: 1.6;
 }
 
 /* ---------------- IMAGE CARDS ---------------- */
@@ -356,7 +611,7 @@ nav: false          # if you want it in the menu, depends on your nav setup
   align-self: start;
   font-family: inherit;
   font-size: 1rem;
-  background: rgba(243, 240, 233, 0.94);
+  background: rgba(251, 250, 246, 0.96);
   border-radius: 1.5rem;
   padding: 1.25rem 1.25rem 1.4rem;
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
@@ -405,6 +660,56 @@ nav: false          # if you want it in the menu, depends on your nav setup
   margin-bottom: 0;
 }
 
+/* ---------------- VERSION CARDS ---------------- */
+
+.fe-version {
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  border-radius: 1rem;
+  padding: 1rem 1.15rem 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+.fe-version-latest {
+  border-left: 4px solid var(--pyfem-blue);
+}
+
+.fe-version-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.35rem;
+}
+
+.fe-version h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.fe-version p {
+  margin-bottom: 0.35rem;
+  font-size: 0.93rem;
+}
+
+.fe-version-links {
+  font-weight: 600;
+}
+
+.fe-pill {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  white-space: nowrap;
+}
+
+.fe-pill-blue   { background: rgba(10, 134, 240, 0.14); color: #075fae; }
+.fe-pill-green  { background: rgba(61, 170, 53, 0.16);  color: #2a7a24; }
+.fe-pill-yellow { background: rgba(255, 200, 30, 0.28); color: #7a5a00; }
+
 /* ---------------- CTA STRIP ---------------- */
 
 .fe-cta-strip {
@@ -415,13 +720,20 @@ nav: false          # if you want it in the menu, depends on your nav setup
               var(--showcase-offwhite);
 }
 
+.fe-cta-logo {
+  width: 170px;
+  height: auto;
+  margin: 0 auto 1.6rem;
+  display: block;
+}
+
 .fe-cta-strip h2 {
   font-size: clamp(2rem, 3vw, 2.5rem);
   margin-bottom: 0.9rem;
 }
 
 .fe-cta-strip p {
-  max-width: 36rem;
+  max-width: 38rem;
   margin: 0 auto 2rem;
   font-size: 1rem;
   opacity: 0.9;
@@ -432,6 +744,8 @@ nav: false          # if you want it in the menu, depends on your nav setup
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.9rem;
+  max-width: 52rem;
+  margin: 0 auto;
 }
 
 .fe-cta-btn {
@@ -444,6 +758,7 @@ nav: false          # if you want it in the menu, depends on your nav setup
 .fe-cta-btn-secondary {
   border-radius: 999px;
   border: 1px solid rgba(148, 163, 184, 0.8);
+  background: rgba(255, 255, 255, 0.6);
 }
 
 /* ---------------- RESPONSIVE ---------------- */
@@ -473,7 +788,7 @@ nav: false          # if you want it in the menu, depends on your nav setup
   }
 
   .fe-hero h1 {
-    font-size: 2.3rem;
+    font-size: 2.1rem;
   }
 }
 
@@ -521,7 +836,19 @@ nav: false          # if you want it in the menu, depends on your nav setup
   color: #000000 !important;
 }
 
+/* Dark text on light sections (independent of the site's dark mode) */
+.fe-scroll-section:not(.fe-alt),
+.fe-scroll-section:not(.fe-alt) h2,
+.fe-scroll-section:not(.fe-alt) h3,
+.fe-scroll-section:not(.fe-alt) p,
+.fe-scroll-section:not(.fe-alt) li,
+.fe-scroll-section:not(.fe-alt) .fe-eyebrow {
+  color: #001322;
+}
 
+.fe-scroll-section:not(.fe-alt) a:not(.btn) {
+  color: #075fae;
+}
 
 /* White text on dark sections */
 .fe-alt,
@@ -537,18 +864,19 @@ nav: false          # if you want it in the menu, depends on your nav setup
   color: #ffffff !important;
 }
 
-.fe-alt .fe-keypoints li::before {
-  color: #ffffff !important;
-  opacity: 0.6;
+.fe-alt a:not(.btn) {
+  color: #7cc4ff !important;
+  border-bottom-color: rgba(124, 196, 255, 0.4);
 }
 
-/* Force white text in hero section */
+/* Dark text in the light hero section */
 .fe-hero,
 .fe-hero * {
   color: #001322 !important;
   --global-text-color: #001322 !important;
 }
 
-
+.fe-hero .fe-btn-primary {
+  color: #ffffff !important;
+}
 </style>
-
