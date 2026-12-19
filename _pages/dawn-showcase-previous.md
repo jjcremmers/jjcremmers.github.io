@@ -1,7 +1,9 @@
 ---
+# Archived copy of the Dawn showcase page (before the December 2026 rewrite).
 layout: page
 title: ""
-permalink: /software/dawn/
+permalink: /dawn/previous/
+sitemap: false
 nav: false          # if you want it in the menu, depends on your nav setup
 ---
 

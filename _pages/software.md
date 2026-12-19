@@ -6,7 +6,7 @@ nav_order: 6
 dropdown: true
 children:
   - title: Dawn
-    permalink: /software/dawn/
+    permalink: /dawn/
   - title: divider
   - title: PyFEM
     permalink: /pyfem/
