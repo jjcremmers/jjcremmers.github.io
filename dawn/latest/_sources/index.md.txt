@@ -1,51 +1,45 @@
 # Dawn Documentation
 
-Dawn is a general purpose, open-source finite element code. It contains
-a number of element formulations, material models and solver routines. Dawn uses 
-the Jive libraries, which are developed by Erik Jan Lingen. The libraries can be 
-downloaded here: 
+Dawn is a finite and discrete element program for research and education in
+computational mechanics. It contains a wide range of element formulations,
+material models and solvers, for problems from linear elasticity to fracture,
+contact and additive manufacturing.
 
-https://software.dynaflow.com/jive-downloads/
+This manual accompanies the **compiled release of Dawn 2026.12**: a
+ready-to-run executable for 64-bit (x86-64) Linux, and for Windows 10 and 11
+through WSL 2. Everything it needs is included, so you do not need a compiler or
+any other software. The release may be used under the terms of the
+[license statement](https://github.com/jjcremmers/dawn/blob/latest/LICENSE_RELEASE.md).
 
-The terms of use can be read in the [license statement](../../LICENSE).
+Dawn is built on the Jem/Jive libraries developed by Erik Jan Lingen
+([Dynaflow](https://software.dynaflow.com/jive-downloads/)). They are part of
+the release; you do not need to install them.
 
-## How to download / clone
+## How to download
 
-```powershell
-git clone  git clone https://gitlab.tue.nl/JRemmers/dawn.git
+The newest release is on the `latest` branch:
+
+```bash
+git clone -b latest https://github.com/jjcremmers/dawn.git ~/dawn
 ```
 
-The code is currently up to date with Jem-Jive version 3.0. 
+Every major release also stays available under its version number
+(`git clone -b <version> …`). All versions and their manuals are listed at <https://jorisremmers.com/dawn/versions/>.
 
 ## Installation
 
-Dawn can be installed on different platforms. Choose the appropriate guide based on your target environment:
+Follow the [installation guide](installation/installation.md). It covers
+Windows with WSL 2 and native Linux, and takes a few minutes. Without a runtime
+license key, Dawn runs models up to a limited number of degrees of freedom; the
+installation guide explains how to obtain a key for full-size analyses.
 
-### Installation on Laptop/Desktop
+## Getting started
 
-For installation on your local machine (Linux or Windows 10):
-
-- **General installation guide**: [Installation instructions](installation/installation.md)
-
-After installation, follow the [Quickstart](user-manual/quickstart.md) to run your first analysis on your local machine.
-
-## Getting Started
-
-### First Run on Laptop/Desktop
-
-To run your first analysis on your local machine:
-
-1. Complete the installation following one of the guides above
-2. Follow the [Quickstart](user-manual/quickstart.md) for a step-by-step introduction
-3. The guide will walk you through setting up and running a simple finite element analysis
-
-## For developers
-
-Developers have a separate manual, the
-<a href="developer/index.html">Dawn Developer Manual</a>. It covers building
-Dawn from source in detail, how to add new elements, material models, solvers
-and output modules, an overview of the API, and the coding standards.
-
+1. Install Dawn following the [installation guide](installation/installation.md).
+2. Follow the [Quickstart](user-manual/quickstart.md) to set up and run your
+   first analysis.
+3. Continue with the [User Manual](user-manual/index.md) and the
+   [tutorials](tutorial/index.md).
 
 ```{toctree}
 :maxdepth: -1

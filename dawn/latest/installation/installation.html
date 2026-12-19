@@ -139,7 +139,7 @@ the <strong>Ubuntu terminal</strong>, not in PowerShell.</p>
 (<code class="docutils literal notranslate"><span class="pre">/mnt/c/...</span></code>): files there are slow from WSL and can lose their executable
 permission.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
-git<span class="w"> </span>clone<span class="w"> </span>http://github.com/jjcremmers/dawn<span class="w"> </span>~/dawn
+git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>latest<span class="w"> </span>https://github.com/jjcremmers/dawn.git<span class="w"> </span>~/dawn
 <span class="nb">cd</span><span class="w"> </span>~/dawn
 </pre></div>
 </div>
@@ -182,11 +182,16 @@ Shutdown phase completed successfully.
 </section>
 <section id="updating">
 <h2><span class="section-number">2.4. </span>Updating<a class="headerlink" href="#updating" title="Link to this heading"></a></h2>
-<p>If you installed Dawn with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code>, update it with:</p>
+<p>If you installed Dawn with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code>, update it to the newest release with:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/dawn
-git<span class="w"> </span>pull
+git<span class="w"> </span>fetch<span class="w"> </span>origin<span class="w"> </span>latest
+git<span class="w"> </span>reset<span class="w"> </span>--hard<span class="w"> </span>FETCH_HEAD
 </pre></div>
 </div>
+<p>Do not use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code>: every release replaces the <code class="docutils literal notranslate"><span class="pre">latest</span></code> branch with a new
+history, so <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code> stops with an error. The commands above overwrite any
+changes you made to files that came with the release, such as the examples, so
+work on copies of them outside the <code class="docutils literal notranslate"><span class="pre">dawn</span></code> folder. Files of your own are kept.</p>
 </section>
 <section id="runtime-license-key">
 <h2><span class="section-number">2.5. </span>Runtime license key<a class="headerlink" href="#runtime-license-key" title="Link to this heading"></a></h2>
@@ -215,16 +220,19 @@ your first analysis.</p>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GLIBC_x.yy</span> <span class="pre">not</span> <span class="pre">found</span></code></p></td>
 <td><p>The Linux system is too old. Use Ubuntu 24.04 or newer.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">error</span> <span class="pre">while</span> <span class="pre">loading</span> <span class="pre">shared</span> <span class="pre">libraries</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code> stops with <code class="docutils literal notranslate"><span class="pre">refusing</span> <span class="pre">to</span> <span class="pre">merge</span> <span class="pre">unrelated</span> <span class="pre">histories</span></code> or <code class="docutils literal notranslate"><span class="pre">divergent</span> <span class="pre">branches</span></code></p></td>
+<td><p>Every release replaces the <code class="docutils literal notranslate"><span class="pre">latest</span></code> branch. Update with the commands under <a class="reference internal" href="#updating"><span class="xref myst">Updating</span></a> instead.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">error</span> <span class="pre">while</span> <span class="pre">loading</span> <span class="pre">shared</span> <span class="pre">libraries</span></code></p></td>
 <td><p>Keep <code class="docutils literal notranslate"><span class="pre">bin/</span></code> and <code class="docutils literal notranslate"><span class="pre">lib/</span></code> together in the same folder. Check with <code class="docutils literal notranslate"><span class="pre">ldd</span> <span class="pre">~/dawn/bin/dawn-opt</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dawn-opt:</span> <span class="pre">command</span> <span class="pre">not</span> <span class="pre">found</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dawn-opt:</span> <span class="pre">command</span> <span class="pre">not</span> <span class="pre">found</span></code></p></td>
 <td><p>Step 4 was skipped or the terminal was not restarted. Run <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">~/.bashrc</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p>Crashes or odd library errors in a conda or module environment</p></td>
+<tr class="row-odd"><td><p>Crashes or odd library errors in a conda or module environment</p></td>
 <td><p>Run with a clean library path: <code class="docutils literal notranslate"><span class="pre">env</span> <span class="pre">-u</span> <span class="pre">LD_LIBRARY_PATH</span> <span class="pre">dawn-opt</span> <span class="pre">test.pro</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Very slow runs</p></td>
+<tr class="row-even"><td><p>Very slow runs</p></td>
 <td><p>Keep the input files in the WSL file system (<code class="docutils literal notranslate"><span class="pre">~/...</span></code>), not under <code class="docutils literal notranslate"><span class="pre">/mnt/c</span></code>.</p></td>
 </tr>
 </tbody>

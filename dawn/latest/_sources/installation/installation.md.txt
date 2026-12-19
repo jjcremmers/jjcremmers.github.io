@@ -42,7 +42,7 @@ permission.
 
 ```bash
 cd ~
-git clone http://github.com/jjcremmers/dawn ~/dawn
+git clone -b latest https://github.com/jjcremmers/dawn.git ~/dawn
 cd ~/dawn
 ```
 
@@ -87,12 +87,18 @@ Follow Steps 2 to 5 above in a terminal.
 
 ## Updating
 
-If you installed Dawn with `git clone`, update it with:
+If you installed Dawn with `git clone`, update it to the newest release with:
 
 ```bash
 cd ~/dawn
-git pull
+git fetch origin latest
+git reset --hard FETCH_HEAD
 ```
+
+Do not use `git pull`: every release replaces the `latest` branch with a new
+history, so `git pull` stops with an error. The commands above overwrite any
+changes you made to files that came with the release, such as the examples, so
+work on copies of them outside the `dawn` folder. Files of your own are kept.
 
 ## Runtime license key
 
@@ -112,6 +118,7 @@ your first analysis.
 | --- | --- |
 | `Permission denied` when starting `dawn-opt` | Run `chmod +x ~/dawn/bin/dawn-opt`. This happens when files are copied through Windows; prefer `git clone` inside WSL. |
 | `GLIBC_x.yy not found` | The Linux system is too old. Use Ubuntu 24.04 or newer. |
+| `git pull` stops with `refusing to merge unrelated histories` or `divergent branches` | Every release replaces the `latest` branch. Update with the commands under [Updating](#updating) instead. |
 | `error while loading shared libraries` | Keep `bin/` and `lib/` together in the same folder. Check with `ldd ~/dawn/bin/dawn-opt`. |
 | `dawn-opt: command not found` | Step 4 was skipped or the terminal was not restarted. Run `source ~/.bashrc`. |
 | Crashes or odd library errors in a conda or module environment | Run with a clean library path: `env -u LD_LIBRARY_PATH dawn-opt test.pro`. |
