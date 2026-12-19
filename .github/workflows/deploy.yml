@@ -56,9 +56,19 @@ on:
       - "!INSTALL.md"
       - "!README.md"
   workflow_dispatch:
+  # Sent by the release repository of Dawn after every release, so the new
+  # manual appears under /dawn/ (see the step "Add the Dawn manuals").
+  repository_dispatch:
+    types: [dawn-manual]
 
 permissions:
   contents: write
+
+# A major Dawn release sends two dispatches (its tag and 'latest'); deploy one
+# after the other so the two never push gh-pages at the same time.
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -94,6 +104,35 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      # The Dawn manuals are stored on the gh-pages branch of the Dawn release
+      # repository (written by its workflow manual.yml). Copy them in after the
+      # Jekyll build and the CSS purge, so neither touches the Sphinx output:
+      #   /dawn/latest/  /dawn/<version>/  /dawn/versions.json
+      # The page /dawn/ (dawn-showcase.md) and /dawn/versions/ (dawn-versions.md)
+      # come from this site. GitHub Pages must stay disabled for the release
+      # repository, or its own site would take over every address under /dawn/.
+      - name: Add the Dawn manuals 📘
+        env:
+          DAWN_MANUAL_REPO: https://github.com/jjcremmers/dawn.git
+        run: |
+          set -euo pipefail
+          src="$(mktemp -d)"
+          if ! git clone -q --depth 1 -b gh-pages "${DAWN_MANUAL_REPO}" "${src}"; then
+            echo "::warning::Could not fetch the Dawn manuals from ${DAWN_MANUAL_REPO} (gh-pages); /dawn/latest/ and the versions are not published."
+            exit 0
+          fi
+          mkdir -p _site/dawn
+          for dir in "${src}"/*/; do
+            name="$(basename "${dir}")"
+            if [ "${name}" = latest ] || echo "${name}" | grep -Eq '^[0-9]{4}\.[0-9]{1,2}(\.[0-9]+)?$'; then
+              rm -rf "_site/dawn/${name}"
+              cp -a "${dir%/}" "_site/dawn/${name}"
+              echo "Added /dawn/${name}/"
+            fi
+          done
+          if [ -f "${src}/versions.json" ]; then
+            cp "${src}/versions.json" _site/dawn/versions.json
+          fi
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
