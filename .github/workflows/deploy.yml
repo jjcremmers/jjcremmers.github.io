@@ -133,6 +133,16 @@ jobs:
           if [ -f "${src}/versions.json" ]; then
             cp "${src}/versions.json" _site/dawn/versions.json
           fi
+      # GitHub Pages runs Jekyll once more on the deployed branch unless it
+      # holds .nojekyll; that pass drops every folder starting with "_", such as
+      # the _static/ (stylesheets, scripts) of the Sphinx manuals under /dawn/.
+      # The site is built already, so switch that pass off. The source folders
+      # _includes/ and _pages/ that the build copies along (see "include" in
+      # _config.yml) were hidden by that pass; remove them so they stay unserved.
+      - name: Serve the site as built 📄
+        run: |
+          rm -rf _site/_includes _site/_pages
+          touch _site/.nojekyll
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
